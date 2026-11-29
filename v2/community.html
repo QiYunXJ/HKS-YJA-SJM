@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>老年社区 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="tabs" role="tablist" aria-label="社区板块">
+    <button type="button" role="tab" id="tabFeed" aria-selected="true">社区动态</button>
+    <button type="button" role="tab" id="tabDm" aria-selected="false">私信
+      <span class="badge-live hide" id="dmBadge">0</span>
+    </button>
+  </div>
+
+  <section id="feedView">
+    <div class="between wrapflex">
+      <div class="row wrapflex" id="tagFilters" role="group" aria-label="按话题筛选"></div>
+      <button class="btn btn--primary" id="publishBtn" type="button">
+        <span id="pubIcon"></span>发布动态
+      </button>
+    </div>
+    <div class="grid grid--3 mt2" id="postGrid"></div>
+  </section>
+
+  <section id="dmView" class="hide">
+    <div class="alert alert--warn">
+      <span id="dmWarnIcon"></span>
+      <div><strong>交友提醒</strong><br>平台会对私信做风险审核。凡是让您转账、投资、代购、加微信私下交易的，都要提高警惕。</div>
+    </div>
+    <div class="chat-shell mt2">
+      <div class="chat-list" id="chatList" aria-label="会话列表"></div>
+      <div class="chat-panel" id="chatPanel"></div>
+    </div>
+  </section>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/community.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 银龄相伴</title>
+<meta name="description" content="银龄相伴：老年友好的家庭、医疗、社区与安心购物平台">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="auth">
+  <aside class="auth__aside">
+    <a class="brand" href="index.html" style="color:var(--primary)">
+      <span class="brand__logo">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M8 13v14h16V13"/><path d="M16 24s-5-3-5-6.2A2.8 2.8 0 0 1 16 16a2.8 2.8 0 0 1 5 1.8C21 21 16 24 16 24z" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span style="font-size:1.25rem">银龄相伴</span>
+    </a>
+    <div>
+      <div class="auth__aside-pic" id="asidePic"></div>
+      <h2 style="font-size:1.6rem;font-weight:900;margin-top:1.4rem">让爸妈用得顺手，让家人心里踏实</h2>
+      <p style="margin-top:.6rem;color:#2b3d55;font-size:1rem;line-height:1.8">
+        大字号、高对比、一键老年模式。<br>
+        家人可组队、可留言、可相册共享，紧急时刻一键求助。
+      </p>
+      <ul class="checklist" style="margin-top:1.1rem">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>公立医院老年专科查询与线上挂号</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>无障碍出行路线，轮椅电梯一目了然</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>私信风控审核，谨防交友诈骗</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>商家资质核验，屏蔽虚假保健品</span></li>
+      </ul>
+    </div>
+    <p class="tiny" style="color:#3d5570">演示环境 · 数据仅保存在本机浏览器</p>
+  </aside>
+
+  <main class="auth__main">
+    <div class="auth__box">
+      <div class="auth__top">
+        <div class="brand" style="color:var(--primary)">
+          <span class="brand__logo">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15 16 5l12 10"/><path d="M8 13v14h16V13"/><path d="M16 24s-5-3-5-6.2A2.8 2.8 0 0 1 16 16a2.8 2.8 0 0 1 5 1.8C21 21 16 24 16 24z" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span>银龄相伴</span>
+        </div>
+        <button class="mode-switch" id="modeSwitch" type="button" aria-pressed="false">
+          <span class="mode-switch__dot" aria-hidden="true"></span>
+          <span id="modeSwitchText">老年模式 关</span>
+        </button>
+      </div>
+
+      <h1 class="auth__title" id="authTitle">欢迎回来</h1>
+      <p class="auth__sub" id="authSub">登录后即可使用家庭、医疗、社区与购物功能。</p>
+
+      <div class="tabs" role="tablist" aria-label="登录或注册">
+        <button type="button" role="tab" id="tabLogin" aria-selected="true" data-tab="login">登 录</button>
+        <button type="button" role="tab" id="tabRegister" aria-selected="false" data-tab="register">注 册</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginPhone">手机号码</label>
+          <input class="input" id="loginPhone" name="phone" type="tel" inputmode="numeric" maxlength="11"
+                 autocomplete="tel" placeholder="请输入 11 位手机号">
+        </div>
+        <div class="field">
+          <label for="loginPwd">登录密码</label>
+          <input class="input" id="loginPwd" name="pwd" type="password" maxlength="20"
+                 autocomplete="current-password" placeholder="请输入密码（至少 6 位）">
+        </div>
+        <p id="loginErr" class="alert alert--error hide" role="alert"></p>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">登 录</button>
+        <div class="card mt2" style="background:var(--surface)">
+          <p style="font-weight:800">推荐使用演示账号</p>
+          <p class="muted tiny">手机号 13800000000　密码 123456（张桂芬奶奶）</p>
+          <button class="btn btn--block mt1" type="button" id="demoLogin">一键登录演示账号</button>
+        </div>
+      </form>
+
+      <form id="registerForm" novalidate hidden>
+        <div class="field">
+          <label for="regName">您的称呼</label>
+          <input class="input" id="regName" name="name" type="text" maxlength="12" autocomplete="nickname"
+                 placeholder="例如：张桂芬">
+        </div>
+        <div class="field">
+          <label for="regPhone">手机号码</label>
+          <input class="input" id="regPhone" name="phone" type="tel" inputmode="numeric" maxlength="11"
+                 autocomplete="tel" placeholder="请输入 11 位手机号">
+        </div>
+        <div class="field">
+          <label for="regPwd">设置密码</label>
+          <input class="input" id="regPwd" name="pwd" type="password" maxlength="20"
+                 autocomplete="new-password" placeholder="至少 6 位，建议数字字母组合">
+        </div>
+        <div class="field">
+          <label for="regPwd2">再次输入密码</label>
+          <input class="input" id="regPwd2" name="pwd2" type="password" maxlength="20"
+                 autocomplete="new-password" placeholder="请再输入一次">
+        </div>
+        <label class="check" style="margin-bottom:1rem">
+          <input type="checkbox" id="regAgree">
+          <span>我已阅读并同意
+            <a href="#" id="openTerms">《用户协议》</a>与
+            <a href="#" id="openPrivacy">《隐私说明》</a>
+          </span>
+        </label>
+        <p id="regErr" class="alert alert--error hide" role="alert"></p>
+        <button class="btn btn--primary btn--lg btn--block" type="submit">注册并登录</button>
+      </form>
+
+      <p class="tiny muted mt2">
+        演示说明：本平台为作品演示，账号数据仅保存在您本机浏览器；密码使用简易哈希，请勿使用真实密码。
+      </p>
+    </div>
+  </main>
+</div>
+
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/index.js"></script>
+</body>
+</html>

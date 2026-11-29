@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安心购物 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="alert alert--ok">
+    <span id="safeIcon"></span>
+    <div><strong>安心购物</strong><br>平台已核验商家资质，自动屏蔽虚假保健品与养老诈骗类商品。</div>
+  </div>
+
+  <div class="tabs mt2" role="tablist" aria-label="购物板块">
+    <button type="button" role="tab" id="tabGoods" aria-selected="true">选购好物</button>
+    <button type="button" role="tab" id="tabMerchants" aria-selected="false">商家资质</button>
+    <button type="button" role="tab" id="tabOrders" aria-selected="false">我的订单</button>
+    <button type="button" role="tab" id="tabSecurity" aria-selected="false">安全日志</button>
+  </div>
+
+  <section id="goodsView">
+    <div class="row" style="align-items:stretch">
+      <input class="input grow" id="shopSearch" type="search" placeholder="搜索商品，例如：拐杖、奶粉" aria-label="搜索商品">
+      <button class="btn btn--primary" id="cartBtn" type="button">
+        <span id="cartIcon"></span>购物车 <span id="cartCount" class="tag" style="background:rgba(255,255,255,.22);color:#fff">0</span>
+      </button>
+    </div>
+
+    <div class="row wrapflex mt2" id="catFilters" role="group" aria-label="按分类筛选"></div>
+
+    <div class="grid grid--3 mt2" id="productGrid"></div>
+
+    <div class="card mt2" id="blockedNote"></div>
+
+    <section class="card mt2">
+      <div class="between wrapflex">
+        <h2 class="card__title">附近超市 · 菜市场</h2>
+        <span class="tag tag--primary">步行可达</span>
+      </div>
+      <p class="muted tiny mt1">点「导航」会用手机地图带您走过去；不会用可以打电话叫家人陪您一起去。</p>
+      <div class="place-list mt2" id="nearbyList"></div>
+    </section>
+  </section>
+
+  <section id="merchantsView" class="hide">
+    <p class="muted tiny mt1">以下商家的营业执照、食品经营许可、医疗器械备案均已核验（演示数据）。</p>
+    <div class="stack mt2" id="merchantList"></div>
+  </section>
+
+  <section id="ordersView" class="hide">
+    <div id="orderList"></div>
+  </section>
+
+  <section id="securityView" class="hide">
+    <div class="alert alert--info mt2">
+      <strong>安全日志仅记录本账号触发的交易风险及处理结果，保存在当前浏览器中。</strong>
+    </div>
+    <div class="mt2" id="securityLogList"></div>
+  </section>
+
+  <section class="card mt3">
+    <div class="card__hd">
+      <h2 class="card__title">防诈骗科普专栏</h2>
+      <a class="btn btn--sm btn--primary" href="safety.html">查看全部</a>
+    </div>
+    <p class="muted">6 篇真实案例，配语音朗读与自测小问答，帮您守住养老钱。</p>
+    <div class="divider"></div>
+    <h3 style="font-weight:900">保健品避坑 5 问</h3>
+    <ul class="checklist mt1">
+      <li><span id="q1"></span><span>说"包治百病、根治"的，基本是虚假宣传。</span></li>
+      <li><span id="q2"></span><span>保健食品不能替代药品，不能宣称治疗疾病。</span></li>
+      <li><span id="q3"></span><span>免费领鸡蛋、免费体检，多半是高价推销的引子。</span></li>
+      <li><span id="q4"></span><span>大额购买前，先和子女商量一次。</span></li>
+      <li><span id="q5"></span><span>保留发票与宣传单，被骗拨打 12315 或 110。</span></li>
+    </ul>
+  </section>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/shop.js"></script>
+</body>
+</html>

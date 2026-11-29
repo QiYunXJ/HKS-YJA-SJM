@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首页 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow" id="heroDate"></p>
+      <h1 id="greet">您好</h1>
+      <p class="lead" id="heroLead">今天也要好好吃饭、慢慢走路。</p>
+      <div class="btn-row mt2">
+        <button class="btn btn--primary" type="button" id="speakToday">
+          <span id="speakIcon"></span>语音播报今日提醒
+        </button>
+        <a class="btn" href="family.html">去听留言</a>
+      </div>
+      <p class="hero-note"><span id="noteIcon"></span><span id="heroNote">家庭消息每日同步</span></p>
+    </div>
+    <div class="hero-sos">
+      <button class="sos-panel" id="sosBtn" type="button" aria-label="紧急求助：长按两秒或点击后确认，通知全部家人">
+        <span class="sos-icon" id="sosIcon"></span>
+        <strong>一键紧急求助</strong>
+        <span class="sos-desc">长按 2 秒，同时通知全部家人</span>
+        <span class="sos-hint">松手可取消，发送前还有 10 秒确认</span>
+        <span class="sos__fill" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <h2 class="section-title">常用功能</h2>
+  <div class="quick-grid" id="quickGrid"></div>
+
+  <h2 class="section-title">今日推荐</h2>
+  <div class="rec-grid" id="recGrid"></div>
+
+  <h2 class="section-title">我的待办</h2>
+  <div class="grid grid--3" id="todos"></div>
+
+  <h2 class="section-title">今日安全提醒</h2>
+  <div class="banner-warn">
+    <span id="warnIcon"></span>
+    <div class="grow">
+      <p>凡是自称“投资养老床位”“高价特效保健品包治百病”并要求转账的，都是骗局。请先与家人核实，或拨打反诈专线 96110。</p>
+      <div class="btn-row mt2">
+        <a class="btn btn--primary" href="safety.html">查看详情</a>
+        <button class="btn" type="button" data-say-text="陌生人让您转账汇款提供验证码，都是诈骗。拿不准就打电话问子女，或者拨打反诈专线九六一一零。">朗读提醒</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <h3>银龄相伴</h3>
+    <p>老年友好一站式服务平台 · 家庭 · 照护 · 就医 · 社区 · 购物</p>
+    <p>人工客服：400-820-1234（每天 8:00 - 20:00）</p>
+    <p>紧急情况请直接拨打 120 / 110，反诈专线 96110。</p>
+  </footer>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

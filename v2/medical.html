@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医疗挂号 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="alert alert--info">
+    <span id="demoIcon"></span>
+    <div><strong>演示环境</strong><br>医院、号源、科室信息均为演示数据，未接入真实医院系统，请勿据此就医。</div>
+  </div>
+
+  <section class="card mt2">
+    <h2 class="card__title">找医院、找老年专科</h2>
+    <div class="row mt1" style="align-items:stretch">
+      <input class="input grow" id="searchInput" type="search" placeholder="输入医院名称或城市，例如：北京" aria-label="搜索医院">
+    </div>
+    <div class="mt2">
+      <p class="tiny muted" style="font-weight:800">城市</p>
+      <div class="row wrapflex mt1" id="cityFilters" role="group" aria-label="按城市筛选"></div>
+      <p class="tiny muted mt2" style="font-weight:800">老年专科</p>
+      <div class="row wrapflex mt1" id="deptFilters" role="group" aria-label="按专科筛选"></div>
+      <p class="tiny muted mt2" style="font-weight:800">无障碍设施</p>
+      <div class="row wrapflex mt1" id="accessFilters" role="group" aria-label="按无障碍设施筛选"></div>
+    </div>
+  </section>
+
+  <section class="mt2">
+    <div class="between" style="margin-bottom:.6rem">
+      <h2 class="card__title">医院列表</h2>
+      <span class="tag" id="resultCount">0 家</span>
+    </div>
+    <div class="stack" id="hospitalList"></div>
+  </section>
+
+  <section class="card mt3">
+    <div class="card__hd">
+      <h2 class="card__title">我的挂号</h2>
+      <span class="tag tag--primary">凭就诊码到院取号</span>
+    </div>
+    <div id="apptList"></div>
+  </section>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/medical.js"></script>
+</body>
+</html>

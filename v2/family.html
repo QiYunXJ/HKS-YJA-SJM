@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家庭 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <section id="familyHead"></section>
+
+  <section class="mt2" id="familyBody">
+    <div class="card">
+      <div class="card__hd">
+        <h2 class="card__title">家庭成员</h2>
+        <span class="tag" id="memberCountTag">0 人</span>
+      </div>
+      <div class="row wrapflex" id="members" style="gap:1.2rem"></div>
+    </div>
+
+    <div class="card mt2">
+      <div class="card__hd">
+        <h2 class="card__title">语音留言</h2>
+        <span class="tag tag--primary">给家人说句话</span>
+      </div>
+      <p class="hint">按住下面的按钮说话，松开即发送；不方便说话时也可以打字。</p>
+
+      <button class="btn btn--primary btn--lg btn--block mt1" id="recBtn" type="button"
+              aria-label="按住说话，松开结束录音">
+        <span id="recIcon"></span>
+        <span id="recLabel">按住说话</span>
+      </button>
+      <p class="tiny muted mt1" id="recStatus"></p>
+
+      <div class="row mt1" style="align-items:stretch">
+        <input class="input grow" id="voiceText" type="text" maxlength="120" placeholder="也可以在这里打字留言">
+        <button class="btn" id="sendTextVoice" type="button">发送</button>
+      </div>
+
+      <div class="divider"></div>
+      <div class="between" style="margin-bottom:.6rem">
+        <h3 style="font-weight:900">最近留言</h3>
+        <button class="btn btn--sm btn--ghost" id="markAllRead" type="button">全部标为已读</button>
+      </div>
+      <ul class="list" id="voiceList"></ul>
+    </div>
+
+    <div class="card mt2">
+      <div class="card__hd">
+        <h2 class="card__title">家庭相册</h2>
+        <button class="btn btn--primary btn--sm" id="pickPhoto" type="button">上传照片</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <p class="hint">照片会自动压缩后保存在本机，最多 40 张。</p>
+      <div class="album-grid mt1" id="albumGrid"></div>
+    </div>
+
+    <div class="card mt2">
+      <div class="card__hd">
+        <h2 class="card__title">紧急求助</h2>
+        <span class="tag tag--danger">谨慎使用</span>
+      </div>
+      <button class="sos" id="sosBtn" type="button" aria-label="紧急求助：长按三秒或点击后确认，通知全部家人">
+        <span class="sos__fill" aria-hidden="true"></span>
+        <span class="sos__label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17h.01"/></svg>
+          <span>紧急求助</span>
+        </span>
+      </button>
+      <p class="hint mt1">长按 3 秒后会自动通知全部家人；倒计时期间可以取消。</p>
+      <div class="divider"></div>
+      <h3 style="font-weight:900;margin-bottom:.5rem">求助记录</h3>
+      <ul class="list" id="alertList"></ul>
+    </div>
+  </section>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/family.js"></script>
+</body>
+</html>

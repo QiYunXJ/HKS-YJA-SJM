@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安心照护 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="alert alert--info">
+    <span id="careIcon"></span>
+    <div><strong>安心照护</strong><br>用药提醒、报平安、安全守望与照护提醒集中在这里，家人也能一起看到。</div>
+  </div>
+
+  <h2 class="section-title">今日用药</h2>
+  <div class="card">
+    <div class="between">
+      <strong id="medDate" style="font-size:1.05rem"></strong>
+      <button class="btn btn--sm" id="manageMeds" type="button">管理提醒</button>
+    </div>
+    <div class="mt2" id="todayMeds"></div>
+    <p class="tiny muted mt2">⚠️ 非诊断，建议就医。本平台仅提供用药提醒，用药请遵医嘱。</p>
+  </div>
+
+  <h2 class="section-title">一键报平安</h2>
+  <div class="card center">
+    <p class="muted" style="font-weight:700">向家人发送平安消息，并记录您的活跃状态。</p>
+    <button class="btn big-action safe-big mt2" id="checkinBtn" type="button">
+      <span id="ckIcon"></span>我已平安
+    </button>
+    <p class="med-line mt2" id="ckLast"></p>
+  </div>
+
+  <h2 class="section-title">安全守望设置</h2>
+  <div class="card">
+    <p class="muted" style="font-weight:700">超过设定时长没有活跃（确认服药、报平安等），系统会自动生成照护提醒。</p>
+    <div class="watch-grid mt2">
+      <div class="field">
+        <label for="wfThreshold">未活跃提醒（小时，1-72）</label>
+        <input class="input" id="wfThreshold" type="number" min="1" max="72" value="24">
+      </div>
+      <div class="field">
+        <label for="wfStart">静默开始</label>
+        <input class="input" id="wfStart" type="time" value="22:30">
+      </div>
+      <div class="field">
+        <label for="wfEnd">静默结束</label>
+        <input class="input" id="wfEnd" type="time" value="07:00">
+      </div>
+    </div>
+    <div class="between mt2">
+      <label class="row" style="font-weight:800;gap:.5rem">
+        <input type="checkbox" id="wfEnabled" style="width:1.5rem;height:1.5rem">启用安全守望
+      </label>
+      <button class="btn btn--primary" id="saveWatch" type="button">保存设置</button>
+    </div>
+    <p class="tiny muted mt1" id="watchStatus"></p>
+  </div>
+
+  <h2 class="section-title">照护提醒</h2>
+  <div id="alertList"></div>
+
+  <h2 class="section-title">联系客服 / 我的工单</h2>
+  <div class="card">
+    <p class="muted" style="font-weight:700">遇到不会用、需要上门服务或想找人核实情况，都可以提交工单，客服会回电。</p>
+    <div class="field mt2"><label for="tfCat">问题分类</label>
+      <select class="select" id="tfCat">
+        <option value="">请选择</option>
+        <option>设备使用</option><option>健康咨询</option><option>生活服务</option>
+        <option>家庭关系</option><option>其他</option>
+      </select>
+    </div>
+    <div class="field"><label for="tfTitle">标题</label>
+      <input class="input" id="tfTitle" maxlength="30" placeholder="简要描述问题"></div>
+    <div class="field"><label for="tfContent">详细描述</label>
+      <textarea class="textarea" id="tfContent" maxlength="200" placeholder="请描述您遇到的问题或需求"></textarea></div>
+    <div class="field"><label for="tfPhone">联系电话</label>
+      <input class="input" id="tfPhone" type="tel" maxlength="11"></div>
+    <button class="btn btn--primary btn--block" id="ticketSubmit" type="button">提交工单</button>
+  </div>
+  <div class="mt2" id="ticketList"></div>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/care.js"></script>
+</body>
+</html>

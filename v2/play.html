@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>颐乐时光 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">颐乐时光</h1>
+      <p class="lead">听一段戏曲相声，看一段视频，手指动一动，心情好一天。</p>
+    </div>
+    <button class="btn" id="readPlay" type="button"><span id="readPlayIcon"></span>朗读说明</button>
+  </div>
+
+  <div class="row wrapflex mt2" id="typeFilters" role="group" aria-label="按曲艺类型筛选"></div>
+
+  <div class="video-grid mt2" id="videoGrid"></div>
+
+  <p class="tiny muted mt2">视频为演示片段，仅用于展示播放与排版效果；正版内容上线后将替换为授权节目。</p>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/play.js"></script>
+</body>
+</html>

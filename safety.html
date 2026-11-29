@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="normal" data-scale="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>防诈骗课堂 · 银龄相伴</title>
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/elder.css">
+<script>
+  (function () {
+    try {
+      var m = localStorage.getItem('yl:mode') || 'normal';
+      var s = localStorage.getItem('yl:scale') || '1';
+      document.documentElement.setAttribute('data-mode', m === 'elder' ? 'elder' : 'normal');
+      document.documentElement.setAttribute('data-scale', s);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<header id="app-header"></header>
+
+<main class="page" data-read>
+  <div class="alert alert--warn">
+    <span id="warnIcon"></span>
+    <div><strong>守住养老钱，先学会识别骗局</strong><br>6 篇案例，每篇配 3 道小问答。看完可以给家人也讲一遍。</div>
+  </div>
+
+  <div class="btn-row mt2">
+    <a class="btn btn--danger btn--lg grow" href="tel:96110">
+      <span id="phoneIcon"></span>拨打反诈专线 96110
+    </a>
+    <button class="btn btn--lg" id="reportBtn" type="button">
+      <span id="flagIcon"></span>举报可疑线索
+    </button>
+  </div>
+
+  <div class="between mt3" style="margin-bottom:.8rem">
+    <h2 class="card__title">案例专栏</h2>
+    <span class="tag" id="masterTag">防诈达人 0/6</span>
+  </div>
+
+  <div class="stack" id="articleList"></div>
+
+  <section class="card mt3">
+    <h2 class="card__title">记不住也没关系</h2>
+    <ul class="checklist mt1">
+      <li><span id="c1"></span><span>凡是让您转账、汇款、提供验证码的，先挂断。</span></li>
+      <li><span id="c2"></span><span>公检法不会电话办案，也没有"安全账户"。</span></li>
+      <li><span id="c3"></span><span>拿不准就打电话问子女，或拨 96110。</span></li>
+      <li><span id="c4"></span><span>房子、存款、身份证，任何文件签字前先给家人看。</span></li>
+    </ul>
+  </section>
+</main>
+
+<nav id="app-tabbar"></nav>
+<div id="toast-root"></div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/safety.js"></script>
+</body>
+</html>
